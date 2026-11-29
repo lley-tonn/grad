@@ -36,7 +36,7 @@ export default function Home() {
   const [guest, setGuest] = useState("");
   const [guestId, setGuestId] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [welcomeOpen, setWelcomeOpen] = useState(true);
+  const [welcomeOpen, setWelcomeOpen] = useState(false);
   const [rsvpOpen, setRsvpOpen] = useState(false);
   const [rsvpName, setRsvpName] = useState("");
   const [rsvpMessage, setRsvpMessage] = useState("");
@@ -67,6 +67,12 @@ export default function Home() {
     cleanUrl.searchParams.delete("id");
     setQrData(window.location.origin + cleanUrl.pathname);
     try {
+      const alreadySeenWelcome = localStorage.getItem("lleyton-invite-welcome-seen") === "true";
+      const alreadyResponded = Boolean(localStorage.getItem("lleyton-graduation-response") || localStorage.getItem("lleyton-graduation-confirmed"));
+      if (!alreadySeenWelcome && !alreadyResponded) setWelcomeOpen(true);
+      else localStorage.setItem("lleyton-invite-welcome-seen", "true");
+    } catch { setWelcomeOpen(true); }
+    try {
       const savedResponse = JSON.parse(localStorage.getItem("lleyton-graduation-response") || "null");
       const allowed = ["attending", "maybe", "not_attending"];
       if (savedResponse && Array.isArray(savedResponse.guests) && savedResponse.guests.every((name: unknown) => typeof name === "string") && allowed.includes(savedResponse.status)) {
@@ -81,6 +87,12 @@ export default function Home() {
       }
     } catch { /* Local storage can be unavailable in private browsing. */ }
   }, []);
+
+  function dismissWelcome() {
+    try { localStorage.setItem("lleyton-invite-welcome-seen", "true"); }
+    catch { /* The welcome screen can still be dismissed when storage is unavailable. */ }
+    setWelcomeOpen(false);
+  }
 
   useEffect(() => {
     if (!rsvpOpen) return;
@@ -108,7 +120,7 @@ export default function Home() {
     const dialog = welcomeDialogRef.current;
     const focusFrame = window.requestAnimationFrame(() => dialog?.querySelector<HTMLElement>("button")?.focus());
     function handleWelcomeKeys(event: KeyboardEvent) {
-      if (event.key === "Escape") setWelcomeOpen(false);
+      if (event.key === "Escape") dismissWelcome();
       if (event.key !== "Tab" || !dialog) return;
       const focusable = Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled])'));
       if (!focusable.length) return;
@@ -246,8 +258,8 @@ export default function Home() {
           <h2 id="welcome-title">You&apos;re invited.</h2>
           <p className="modal-desc" id="welcome-desc">This invitation admits one person only. Please register using the name on your invitation.</p>
           <div className="welcome-actions">
-            <button className="button welcome-story" onClick={() => setWelcomeOpen(false)}>Story <ArrowRight size={16} /></button>
-            <button className="button button-primary" onClick={() => { setWelcomeOpen(false); openRSVP(); }}>Register <ArrowRight size={16} /></button>
+            <button className="button welcome-story" onClick={dismissWelcome}>Story <ArrowRight size={16} /></button>
+            <button className="button button-primary" onClick={() => { dismissWelcome(); openRSVP(); }}>Register <ArrowRight size={16} /></button>
           </div>
           <span className="welcome-footnote">ONE INVITATION · ONE GUEST</span>
         </div>
