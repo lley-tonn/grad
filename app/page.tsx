@@ -36,6 +36,7 @@ export default function Home() {
   const [guest, setGuest] = useState("");
   const [guestId, setGuestId] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [welcomeOpen, setWelcomeOpen] = useState(true);
   const [rsvpOpen, setRsvpOpen] = useState(false);
   const [rsvpName, setRsvpName] = useState("");
   const [rsvpMessage, setRsvpMessage] = useState("");
@@ -44,6 +45,7 @@ export default function Home() {
   const [returningGuests, setReturningGuests] = useState<string[]>([]);
   const [returningStatus, setReturningStatus] = useState<RSVPStatus | null>(null);
   const rsvpDialogRef = useRef<HTMLDivElement>(null);
+  const welcomeDialogRef = useRef<HTMLDivElement>(null);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [terminalOpen, setTerminalOpen] = useState(false);
@@ -100,6 +102,25 @@ export default function Home() {
       previouslyFocused?.focus();
     };
   }, [rsvpOpen]);
+
+  useEffect(() => {
+    if (!welcomeOpen) return;
+    const dialog = welcomeDialogRef.current;
+    const focusFrame = window.requestAnimationFrame(() => dialog?.querySelector<HTMLElement>("button")?.focus());
+    function handleWelcomeKeys(event: KeyboardEvent) {
+      if (event.key === "Escape") setWelcomeOpen(false);
+      if (event.key !== "Tab" || !dialog) return;
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled])'));
+      if (!focusable.length) return;
+      if (event.shiftKey && document.activeElement === focusable[0]) { event.preventDefault(); focusable.at(-1)?.focus(); }
+      else if (!event.shiftKey && document.activeElement === focusable.at(-1)) { event.preventDefault(); focusable[0].focus(); }
+    }
+    document.addEventListener("keydown", handleWelcomeKeys);
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+      document.removeEventListener("keydown", handleWelcomeKeys);
+    };
+  }, [welcomeOpen]);
 
   const greeting = guest.trim() ? `A personal invitation for ${guest.trim()}` : "You're invited";
   const shareUrl = useMemo(() => {
@@ -218,6 +239,20 @@ export default function Home() {
       </header>
       {menuOpen && <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">{nav.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>}
 
+      {welcomeOpen && <div className="modal-backdrop welcome-backdrop">
+        <div className="modal welcome-modal" ref={welcomeDialogRef} role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-desc">
+          <div className="welcome-mark" aria-hidden="true">L<span>.</span></div>
+          <div className="section-kicker">A PERSONAL INVITATION <span>— 2026</span></div>
+          <h2 id="welcome-title">You&apos;re invited.</h2>
+          <p className="modal-desc" id="welcome-desc">This invitation admits one person only. Please register using the name on your invitation.</p>
+          <div className="welcome-actions">
+            <button className="button welcome-story" onClick={() => setWelcomeOpen(false)}>Story <ArrowRight size={16} /></button>
+            <button className="button button-primary" onClick={() => { setWelcomeOpen(false); openRSVP(); }}>Register <ArrowRight size={16} /></button>
+          </div>
+          <span className="welcome-footnote">ONE INVITATION · ONE GUEST</span>
+        </div>
+      </div>}
+
       <section className="hero" id="top">
         <div className="hero-glow" />
         <div className="hero-content">
@@ -324,7 +359,7 @@ export default function Home() {
           <button className="modal-close" onClick={() => setRsvpOpen(false)} aria-label="Close attendance confirmation"><X /></button>
           <div className="section-kicker">THE NEXT CHAPTER <span>— RSVP</span></div>
           <h2 id="rsvp-title">{rsvpConfirmed ? (returningStatus === "attending" ? "You're confirmed" : "Thank you for replying") : "Confirm your attendance"}</h2>
-          <p className="modal-desc" id="rsvp-desc">{rsvpConfirmed ? returningStatus === "attending" ? `You're on the guest list${returningGuests.length ? `, ${returningGuests.join(", ")}` : ""}. We look forward to celebrating with you.` : `Your response is recorded as ${responseLabels[returningStatus || "maybe"].toLowerCase()}. Thank you for letting us know.` : "Enter the name shown on your invitation. You can enter one name or several names separated by commas or new lines."}</p>
+          <p className="modal-desc" id="rsvp-desc">{rsvpConfirmed ? returningStatus === "attending" ? `You're on the guest list${returningGuests.length ? `, ${returningGuests.join(", ")}` : ""}. We look forward to celebrating with you.` : `Your response is recorded as ${responseLabels[returningStatus || "maybe"].toLowerCase()}. Thank you for letting us know.` : "This invitation is for one person. Enter the name shown on your invitation."}</p>
           {!rsvpConfirmed && <form onSubmit={event => { event.preventDefault(); void submitRSVP(); }}>
             <label className="field-label" htmlFor="rsvp-name">NAME ON YOUR INVITATION</label>
             <input id="rsvp-name" className="field" value={rsvpName} onChange={e => setRsvpName(e.target.value)} placeholder="Enter your name" autoComplete="name" required />
