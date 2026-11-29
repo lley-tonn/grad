@@ -5,7 +5,7 @@ export const graduation = {
   dateLabel: "5 December 2026",
   venue: "St. Padre Pio Leisure Center",
   time: "6:00 PM",
-  arrivalTime: "5:45 PM",
+  arrivalTime: "3:55 PM",
   dressCode: "Smart casual",
   rsvpDeadline: "4 December 2026",
   timezone: "Africa/Kampala",
