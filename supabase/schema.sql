@@ -48,12 +48,10 @@ insert into public.graduation_guests (full_name, normalized_name) values
   ('Aber Nelly', 'aber nelly'),
   ('Aluku Lucky Keila', 'aluku lucky keila'),
   ('Thiwe Patricia', 'thiwe patricia'),
-  ('Walter Pimego', 'walter pimego'),
-  ('Piracel Peace Pimego', 'piracel peace pimego'),
-  ('Pimego Edward', 'pimego edward'),
   ('Ufoyrwoth Keith', 'ufoyrwoth keith'),
   ('Edmond Okumu', 'edmond okumu'),
   ('Lelo Ian', 'lelo ian'),
+  ('Aber Samantha', 'aber samantha'),
   ('Kwiyocwiny Noeline', 'kwiyocwiny noeline'),
   ('Kissa Paxton David', 'kissa paxton david'),
   ('Kissa Phillantha', 'kissa phillantha'),
@@ -72,6 +70,8 @@ insert into public.graduation_guests (full_name, normalized_name) values
   ('Mukisa Samuel', 'mukisa samuel'),
   ('Bwogi Kevin', 'bwogi kevin'),
   ('Kemirembe Martha', 'kemirembe martha'),
+  ('Collins', 'collins'),
+  ('Liberty', 'liberty'),
   ('Okello Emmanuel', 'okello emmanuel'),
   ('Amongin Eden', 'amongin eden'),
   ('Shaban Hamza', 'shaban hamza'),
@@ -80,7 +80,9 @@ insert into public.graduation_guests (full_name, normalized_name) values
   ('Gladys', 'gladys'),
   ('Dorris', 'dorris'),
   ('Vasty', 'vasty'),
-  ('Biroma', 'biroma')
+  ('Biroma', 'biroma'),
+  ('Cyndi', 'cyndi'),
+  ('Gloria', 'gloria')
 on conflict (normalized_name) do update set full_name = excluded.full_name;
 
 insert into public.graduation_attendance (guest_id, status)
