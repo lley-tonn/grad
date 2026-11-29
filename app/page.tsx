@@ -253,7 +253,6 @@ export default function Home() {
 
       {welcomeOpen && <div className="modal-backdrop welcome-backdrop">
         <div className="modal welcome-modal" ref={welcomeDialogRef} role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-desc">
-          <div className="welcome-mark" aria-hidden="true">L<span>.</span></div>
           <div className="section-kicker">A PERSONAL INVITATION <span>— 2026</span></div>
           <h2 id="welcome-title">You&apos;re invited.</h2>
           <p className="modal-desc" id="welcome-desc">This invitation admits one person only. Please register using the name on your invitation.</p>
