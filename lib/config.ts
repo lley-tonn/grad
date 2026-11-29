@@ -5,7 +5,7 @@ export const graduation = {
   dateLabel: "12 November 2026",
   venue: "Fairway Hotel, Kafu Road, Kampala, Uganda",
   time: "6:00 PM",
-  arrivalTime: "5:45 PM",
+  arrivalTime: "4:00 PM",
   dressCode: "Smart casual",
   rsvpDeadline: "11 November 2026",
   timezone: "Africa/Kampala",

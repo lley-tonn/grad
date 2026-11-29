@@ -29,7 +29,7 @@ npm run dev
 Open http://localhost:3000.
 
 ## 3. Confirmed event details
-The project is configured for Thursday, 12 November 2026 at 6:00 PM EAT. Guest arrival is 5:45 PM at Fairway Hotel, Kafu Road, Kampala. Dress code: Smart casual. RSVP deadline: 11 November 2026. Both WhatsApp contacts are displayed in the footer. Update `lib/config.ts` if any detail changes. The uploaded graduation portrait is stored at `public/graduation-portrait.jpg`.
+The project is configured for Thursday, 12 November 2026 at 6:00 PM EAT. Guest arrival is 4:00 PM at Fairway Hotel, Kafu Road, Kampala. Dress code: Smart casual. RSVP deadline: 11 November 2026. Both WhatsApp contacts are displayed in the footer. Update `lib/config.ts` if any detail changes. The uploaded graduation portrait is stored at `public/graduation-portrait.jpg`.
 
 ## 4. Guest RSVP behaviour
 Guests confirm by entering one name from the Supabase `graduation_guests` roster. The server matches the name, then upserts one `graduation_attendance` row for that guest. Partial names are accepted only when they uniquely identify a guest; ambiguous names need more identifying words. Each invitation admits one person.
