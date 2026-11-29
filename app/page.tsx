@@ -227,7 +227,7 @@ export default function Home() {
     "DESCRIPTION:Celebrate Lleyton Adrian's Bachelor of Science in Computer Science graduation.", "END:VEVENT", "END:VCALENDAR"
   ].join("\r\n");
   const calendarHref = `data:text/calendar;charset=utf-8,${encodeURIComponent(calendarText)}`;
-  const directionsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(graduation.venue)}`;
+  const directionsHref = "https://maps.app.goo.gl/1qGt18aKbcJQ7ZN86";
 
   return (
     <main>
@@ -268,7 +268,7 @@ export default function Home() {
             <button className="button button-primary" onClick={openRSVP}>You&apos;re invited <ArrowRight size={16} /></button>
             <a className="text-link" href="#story">Discover the story <ArrowDown size={15} /></a>
           </motion.div>
-          <div className="hero-meta"><span>12 NOVEMBER 2026</span><i /> <span>FAIRWAY HOTEL, KAFU ROAD, KAMPALA-UGANDA</span></div>
+          <div className="hero-meta"><span>5 DECEMBER 2026</span><i /> <span>ST. PADRE PIO LEISURE CENTER</span></div>
         </div>
         <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /><span>01 / 04</span></div>
       </section>
@@ -320,14 +320,14 @@ export default function Home() {
         <div className="section-kicker">SAVE THE DATE <span>— 004</span></div>
         <div className="details-heading"><h2>Let&apos;s make<br />a memory.</h2><p>I&apos;d be honoured to have you there as I celebrate this milestone.</p></div>
         <div className="details-grid">
-          <div className="detail-card"><CalendarDays /><span>THE DATE & TIME</span><strong>Thursday, 12 November 2026</strong><small>Guest arrival {graduation.arrivalTime} · Dinner {graduation.time}</small></div>
-          <div className="detail-card"><MapPin /><span>THE VENUE</span><strong>Fairway Hotel</strong><small>Kafu Road, Kampala, Uganda</small></div>
+          <div className="detail-card"><CalendarDays /><span>THE DATE & TIME</span><strong>Saturday, 5 December 2026</strong><small>Guest arrival {graduation.arrivalTime} · Dinner {graduation.time}</small></div>
+          <div className="detail-card"><MapPin /><span>THE VENUE</span><strong>St. Padre Pio Leisure Center</strong><small>Kampala, Uganda</small></div>
           <div className="detail-card"><Code2 /><span>THE QUALIFICATION</span><strong>BSc Computer Science</strong><small>{graduation.university}</small></div>
           <div className="detail-card"><Check /><span>DRESS CODE & RSVP</span><strong>{graduation.dressCode}</strong><small>Kindly respond by {graduation.rsvpDeadline}</small></div>
         </div>
         <div className="event-actions" aria-label="Event tools">
           <a className="event-action" href={calendarHref} download="lleyton-adrian-graduation.ics"><CalendarDays size={17} aria-hidden="true" /><span><strong>Add to calendar</strong><small>Save the date and time</small></span><ArrowRight size={15} aria-hidden="true" /></a>
-          <a className="event-action" href={directionsHref} target="_blank" rel="noreferrer"><MapPin size={17} aria-hidden="true" /><span><strong>Get directions</strong><small>Fairway Hotel, Kampala</small></span><ExternalLink size={15} aria-hidden="true" /></a>
+          <a className="event-action" href={directionsHref} target="_blank" rel="noreferrer"><MapPin size={17} aria-hidden="true" /><span><strong>Get directions</strong><small>St. Padre Pio Leisure Center</small></span><ExternalLink size={15} aria-hidden="true" /></a>
         </div>
         <div className="countdown-wrap">
           <div><span className="section-kicker">COUNTING DOWN TO THE NEXT CHAPTER</span><h3>{countdown.complete ? "The day is here." : "The moment is getting closer."}</h3></div>
